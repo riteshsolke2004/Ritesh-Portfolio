@@ -14,6 +14,40 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects: Project[] = [
   {
+    title: 'WebIntentOS',
+    description: 'An AI browser automation OS that turns natural-language goals into previewed, verified workflows with live CDP/noVNC browser control.',
+    longDescription: 'WebIntentOS is a full-stack AI browser automation operating system built on a customized Skyvern engine (AGPL-3.0). Users describe web goals in plain natural language, review pre-execution Intent Previews with risk flags for sensitive actions, watch and manually guide live Chromium sessions over CDP/noVNC WebSockets, author reusable multi-step pipelines in Workflow Studio with the Ember AI agent, and verify results backed by screenshots, MP4 recordings, HAR traces, and extracted JSON.',
+    image: '/project-webintentos.jpg',
+    tags: ['React', 'TypeScript', 'FastAPI', 'Playwright', 'CDP/noVNC', 'LiteLLM', 'SQLAlchemy', 'TailwindCSS'],
+    category: 'AI & Web Development',
+    featured: true, year: '2026', status: 'Self-Hosted',
+    liveUrl: '#',
+    githubUrl: 'https://github.com/riteshsolke2004/WebIntentOS',
+    highlights: [
+      'Pre-execution Intent Preview with sensitive-action risk flags',
+      'Live Chromium streaming & takeover over CDP/noVNC WebSockets',
+      'Visual Workflow Studio (@xyflow/react) & Ember AI agent',
+      'Post-run verification backed by screenshots, video & JSON',
+    ],
+  },
+  {
+    title: 'Krikbuzz Live',
+    description: 'A real-time cricket match centre featuring sequence-safe WebSocket scoring, over predictions, moderated fan chat, and grounded match AI.',
+    longDescription: 'Krikbuzz Live (CricketLive) is a full-stack, event-driven cricket engagement platform and installable PWA. Every delivery is persisted in MongoDB with a monotonic sequence number so reconnecting clients replay missed balls cleanly over native WebSockets. Includes an always-live looping IND vs AUS demo match, locked over predictions with live leaderboards, rate-limited and AI-moderated fan chat, RSS cricket news over WebSockets, Recharts Manhattan/Worm analytics, and a grounded Ask-the-Match AI assistant that answers strictly from stored match data.',
+    image: '/project-krikbuzz-live.jpg',
+    tags: ['React', 'TypeScript', 'FastAPI', 'WebSockets', 'MongoDB', 'Redis', 'Material UI', 'Docker'],
+    category: 'Full Stack & AI',
+    featured: true, year: '2026', status: 'Live',
+    liveUrl: 'https://kric-buzz-live-im59.vercel.app',
+    githubUrl: 'https://github.com/riteshsolke2004/KricBuzz-Live',
+    highlights: [
+      'Sequence-safe WebSocket scoring with reconnect replay',
+      'Always-live demo match & over prediction leaderboard',
+      'Grounded Ask-the-Match AI & moderated fan chat (Groq/Gemini)',
+      'Installable PWA with voice input, alerts & Recharts analytics',
+    ],
+  },
+  {
     title: 'Student Advisor Portal',
     description: 'An AI-powered career guidance platform featuring a personalized roadmap mentor, resume ATS evaluator, and student community forum.',
     longDescription: 'A comprehensive AI-powered career guidance platform built on Google Cloud Platform. Features include a personalized roadmap mentor that adapts to each student\'s goals, an ATS resume evaluator powered by NLP, a community forum for peer-to-peer learning, and adaptive agent-based recommendations. Designed to enhance career readiness for engineering students.',

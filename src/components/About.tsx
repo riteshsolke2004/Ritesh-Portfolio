@@ -225,7 +225,7 @@ export const About = () => {
             </div>
 
             {/* Final explosive Resume Button */}
-            <a href="/Ritesh Solke's CV.pdf" download className="block pb-8 lg:pb-0">
+            <a href="/Ritesh_Solke's CV.pdf" download className="block pb-8 lg:pb-0">
               <Button className="magnetic w-full h-14 text-base font-bold bg-white text-black hover:bg-slate-200 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] rounded-xl group">
                 <span className="flex items-center gap-2">
                   <Download className="w-5 h-5 group-hover:animate-bounce" />

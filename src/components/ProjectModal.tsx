@@ -249,24 +249,26 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-2.5 pb-1">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 group relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-blue-500/20"
-                style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}
-              >
-                <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <Globe className="w-4 h-4" />
-                View Live Demo
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-              </a>
+              {project.liveUrl && project.liveUrl !== '#' && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 group relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-blue-500/20"
+                  style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}
+                >
+                  <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <Globe className="w-4 h-4" />
+                  View Live Demo
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                </a>
+              )}
 
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sm:w-auto group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-slate-200 border border-slate-600/60 bg-slate-800/50 hover:bg-slate-700/60 hover:border-slate-500 hover:text-white transition-all duration-300 hover:scale-[1.03]"
+                className={`${project.liveUrl && project.liveUrl !== '#' ? 'sm:w-auto' : 'flex-1'} group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-slate-200 border border-slate-600/60 bg-slate-800/50 hover:bg-slate-700/60 hover:border-slate-500 hover:text-white transition-all duration-300 hover:scale-[1.03]`}
               >
                 <Github className="w-4 h-4" />
                 Source Code
