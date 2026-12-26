@@ -113,8 +113,8 @@ developer.sayHi();`;
                   alt="Ritesh Solke"
                   className="w-full h-full object-cover object-[center_18%]"
                   loading="eager"
-                  fetchPriority="high"
                   decoding="async"
+                  {...({ fetchpriority: 'high' } as Record<string, string>)}
                 />
               </div>
               {/* Decorative planets orbiting profile */}

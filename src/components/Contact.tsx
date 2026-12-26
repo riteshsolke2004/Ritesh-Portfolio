@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { 
-  Terminal, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Send, 
-  Check, 
-  Copy, 
-  ExternalLink, 
-  MessageSquare, 
+import {
+  Terminal,
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Check,
+  Copy,
+  ExternalLink,
+  MessageSquare,
   Sparkles,
   ArrowRight
 } from 'lucide-react';
@@ -23,52 +23,52 @@ type Line = { type: 'cmd' | 'out' | 'link' | 'gap'; text?: string; href?: string
 
 const COMMANDS: Record<string, Line[]> = {
   help: [
-    { type:'out', text:'Available commands:', color:'#a78bfa' },
-    { type:'gap' },
-    { type:'out', text:'  contact    → email & phone number',          color:'#94a3b8' },
-    { type:'out', text:'  social     → GitHub, LinkedIn, Instagram',   color:'#94a3b8' },
-    { type:'out', text:'  location   → where I am based',              color:'#94a3b8' },
-    { type:'out', text:'  hire       → work availability & roles',     color:'#94a3b8' },
-    { type:'out', text:'  whoami     → quick intro',                   color:'#94a3b8' },
-    { type:'out', text:'  clear      → clear the terminal',            color:'#94a3b8' },
-    { type:'gap' },
-    { type:'out', text:'Tip: click any suggestion chip below ↓',       color:'#475569' },
+    { type: 'out', text: 'Available commands:', color: '#a78bfa' },
+    { type: 'gap' },
+    { type: 'out', text: '  contact    → email & phone number', color: '#94a3b8' },
+    { type: 'out', text: '  social     → GitHub, LinkedIn, Instagram', color: '#94a3b8' },
+    { type: 'out', text: '  location   → where I am based', color: '#94a3b8' },
+    { type: 'out', text: '  hire       → work availability & roles', color: '#94a3b8' },
+    { type: 'out', text: '  whoami     → quick intro', color: '#94a3b8' },
+    { type: 'out', text: '  clear      → clear the terminal', color: '#94a3b8' },
+    { type: 'gap' },
+    { type: 'out', text: 'Tip: click any suggestion chip below ↓', color: '#475569' },
   ],
   contact: [
-    { type:'out', text:'── Contact Info ──────────────────────', color:'#34d399' },
-    { type:'link', text:'📧  riteshsolke12@gmail.com',           href:'mailto:riteshsolke12@gmail.com', label:'Email',  color:'#f87171' },
-    { type:'link', text:'📞  +91 8799993086',                    href:'tel:+918799993086',              label:'Phone',  color:'#34d399' },
-    { type:'gap' },
-    { type:'out', text:'Response time: ~24 hours',               color:'#475569' },
+    { type: 'out', text: '── Contact Info ──────────────────────', color: '#34d399' },
+    { type: 'link', text: '📧  riteshsolke12@gmail.com', href: 'mailto:riteshsolke12@gmail.com', label: 'Email', color: '#f87171' },
+    { type: 'link', text: '📞  +91 8799993086', href: 'tel:+918799993086', label: 'Phone', color: '#34d399' },
+    { type: 'gap' },
+    { type: 'out', text: 'Response time: ~24 hours', color: '#475569' },
   ],
   social: [
-    { type:'out', text:'── Social Links ──────────────────────', color:'#60a5fa' },
-    { type:'link', text:'⬡   GitHub   → github.com/riteshsolke2004',        href:'https://github.com/riteshsolke2004',                 label:'GitHub',    color:'#e2e8f0' },
-    { type:'link', text:'in  LinkedIn → linkedin.com/in/riteshsolke',       href:'https://www.linkedin.com/in/riteshsolke/',           label:'LinkedIn',  color:'#60a5fa' },
-    { type:'link', text:'◎   Instagram → instagram.com/_.ritesh._18',       href:'https://instagram.com/_.ritesh._18',                 label:'Instagram', color:'#f472b6' },
+    { type: 'out', text: '── Social Links ──────────────────────', color: '#60a5fa' },
+    { type: 'link', text: '⬡   GitHub   → github.com/riteshsolke2004', href: 'https://github.com/riteshsolke2004', label: 'GitHub', color: '#e2e8f0' },
+    { type: 'link', text: 'in  LinkedIn → linkedin.com/in/riteshsolke', href: 'https://www.linkedin.com/in/riteshsolke/', label: 'LinkedIn', color: '#60a5fa' },
+    { type: 'link', text: '◎   Instagram → instagram.com/_.ritesh._18', href: 'https://instagram.com/_.ritesh._18', label: 'Instagram', color: '#f472b6' },
   ],
   location: [
-    { type:'out', text:'── Location ──────────────────────────', color:'#fbbf24' },
-    { type:'link', text:'📍  Pune, Maharashtra, India',           href:'https://maps.app.goo.gl/66Urrva2gPQ7bTVH8', label:'Maps', color:'#fbbf24' },
-    { type:'out', text:'🕐  Timezone: IST (UTC +5:30)',           color:'#94a3b8' },
-    { type:'out', text:'🌐  Open to remote & relocation opportunities', color:'#94a3b8' },
+    { type: 'out', text: '── Location ──────────────────────────', color: '#fbbf24' },
+    { type: 'link', text: '📍  Pune, Maharashtra, India', href: 'https://maps.app.goo.gl/66Urrva2gPQ7bTVH8', label: 'Maps', color: '#fbbf24' },
+    { type: 'out', text: '🕐  Timezone: IST (UTC +5:30)', color: '#94a3b8' },
+    { type: 'out', text: '🌐  Open to remote & relocation opportunities', color: '#94a3b8' },
   ],
   hire: [
-    { type:'out', text:'── Availability ──────────────────────', color:'#34d399' },
-    { type:'out', text:'🟢  Status     : OPEN TO WORK',           color:'#34d399' },
-    { type:'out', text:'⚡  Role       : Full Stack Developer / DevOps Engineer', color:'#94a3b8' },
-    { type:'out', text:'📅  Available  : Immediate / June 2025 onwards', color:'#94a3b8' },
-    { type:'out', text:'🤝  Prefers    : Full-time / Internship / Contract', color:'#94a3b8' },
-    { type:'gap' },
-    { type:'out', text:'Switch to Form tab or run `contact` to connect.', color:'#475569' },
+    { type: 'out', text: '── Availability ──────────────────────', color: '#34d399' },
+    { type: 'out', text: '🟢  Status     : OPEN TO WORK', color: '#34d399' },
+    { type: 'out', text: '⚡  Role       : Full Stack Developer / DevOps Engineer', color: '#94a3b8' },
+    { type: 'out', text: '📅  Available  : Immediate / June 2025 onwards', color: '#94a3b8' },
+    { type: 'out', text: '🤝  Prefers    : Full-time / Internship / Contract', color: '#94a3b8' },
+    { type: 'gap' },
+    { type: 'out', text: 'Switch to Form tab or run `contact` to connect.', color: '#475569' },
   ],
   whoami: [
-    { type:'out', text:'── whoami ────────────────────────────',  color:'#c084fc' },
-    { type:'out', text:'Ritesh Solke',                            color:'#ffffff' },
-    { type:'out', text:'Full Stack Developer & DevOps Enthusiast | Pune, India', color:'#94a3b8' },
-    { type:'gap' },
-    { type:'out', text:'Stack: React · Node.js · Python · Docker · AWS', color:'#60a5fa' },
-    { type:'out', text:'Passionate about scalable systems & polished UX.', color:'#94a3b8' },
+    { type: 'out', text: '── whoami ────────────────────────────', color: '#c084fc' },
+    { type: 'out', text: 'Ritesh Solke', color: '#ffffff' },
+    { type: 'out', text: 'Full Stack Developer & DevOps Enthusiast | Pune, India', color: '#94a3b8' },
+    { type: 'gap' },
+    { type: 'out', text: 'Stack: React · Node.js · Python · Docker · AWS', color: '#60a5fa' },
+    { type: 'out', text: 'Passionate about scalable systems & polished UX.', color: '#94a3b8' },
   ],
 };
 
@@ -110,7 +110,7 @@ const TypeLine = ({ line, onDone }: { line: Line; onDone: () => void }) => {
   return (
     <p className="font-mono text-sm leading-relaxed"
       style={{ color: line.type === 'cmd' ? '#e2e8f0' : (line.color || '#94a3b8') }}>
-      {line.type === 'cmd' && <span style={{ color:'#a78bfa' }}>$ </span>}
+      {line.type === 'cmd' && <span style={{ color: '#a78bfa' }}>$ </span>}
       {text}
       {text.length < src.length && <span className="animate-pulse">█</span>}
     </p>
@@ -120,7 +120,7 @@ const TypeLine = ({ line, onDone }: { line: Line; onDone: () => void }) => {
 /* ── History block (command + its output) ────────────────────────── */
 const HistoryBlock = ({ cmd, lines, onDone }: { cmd: string; lines: Line[]; onDone: () => void }) => {
   const [lineIdx, setLineIdx] = useState(-1);
-  const all: Line[] = [{ type:'cmd', text: cmd }, ...lines];
+  const all: Line[] = [{ type: 'cmd', text: cmd }, ...lines];
 
   const advance = useCallback(() => {
     setLineIdx(i => {
@@ -135,7 +135,7 @@ const HistoryBlock = ({ cmd, lines, onDone }: { cmd: string; lines: Line[]; onDo
   return (
     <div className="space-y-0.5">
       {all.slice(0, lineIdx + 1).map((line, i) => (
-        <TypeLine key={i} line={line} onDone={i === lineIdx ? advance : () => {}} />
+        <TypeLine key={i} line={line} onDone={i === lineIdx ? advance : () => { }} />
       ))}
     </div>
   );
@@ -144,11 +144,11 @@ const HistoryBlock = ({ cmd, lines, onDone }: { cmd: string; lines: Line[]; onDo
 /* ── Main Contact Component ──────────────────────────────────────── */
 export const Contact = () => {
   const { toast } = useToast();
-  const sectionRef  = useRef<HTMLDivElement>(null);
-  const termRef     = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const termRef = useRef<HTMLDivElement>(null);
   const formWrapRef = useRef<HTMLDivElement>(null);
-  const outputRef   = useRef<HTMLDivElement>(null);
-  const inputRef    = useRef<HTMLInputElement>(null);
+  const outputRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const [viewMode, setViewMode] = useState<'form' | 'terminal'>('form');
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -156,24 +156,26 @@ export const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
 
   // Terminal state
-  const [input, setInput]           = useState('');
-  const [history, setHistory]       = useState<{ cmd: string; lines: Line[] }[]>([]);
-  const [busy, setBusy]             = useState(false);
+  const [input, setInput] = useState('');
+  const [history, setHistory] = useState<{ cmd: string; lines: Line[] }[]>([]);
+  const [busy, setBusy] = useState(false);
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
-  const [histIdx, setHistIdx]       = useState(-1);
+  const [histIdx, setHistIdx] = useState(-1);
 
   // Entrance
   useEffect(() => {
     const el = termRef.current || formWrapRef.current;
     if (!el) return;
-    gsap.fromTo(el, { opacity:0, y:40, scale:0.98 },
-      { opacity:1, y:0, scale:1, duration:0.8, ease:'power3.out',
-        scrollTrigger: { trigger: el, start:'top 82%' } });
+    gsap.fromTo(el, { opacity: 0, y: 40, scale: 0.98 },
+      {
+        opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 82%' }
+      });
   }, [viewMode]);
 
   // Auto-scroll terminal output
   useEffect(() => {
-    outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight, behavior:'smooth' });
+    outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight, behavior: 'smooth' });
   }, [history]);
 
   // Boot terminal with help command when first switched
@@ -190,8 +192,8 @@ export const Contact = () => {
     if (!cmd) return;
     if (cmd === 'clear') { setHistory([]); return; }
     const lines = COMMANDS[cmd] ?? [
-      { type:'out', text:`Command not found: "${cmd}"`, color:'#f87171' },
-      { type:'out', text:'Type `help` for available commands.',   color:'#475569' },
+      { type: 'out', text: `Command not found: "${cmd}"`, color: '#f87171' },
+      { type: 'out', text: 'Type `help` for available commands.', color: '#475569' },
     ];
     setBusy(true);
     setCmdHistory(h => [cmd, ...h]);
@@ -237,7 +239,7 @@ export const Contact = () => {
     }
 
     setSubmitting(true);
-    
+
     // Direct mailto link preparation
     const mailtoSubject = encodeURIComponent(formData.subject || `Portfolio Contact from ${formData.name}`);
     const mailtoBody = encodeURIComponent(`Hi Ritesh,\n\nName: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
@@ -259,7 +261,7 @@ export const Contact = () => {
 
       {/* ── Background & Unique Cyber Circuit Trace Grid ── */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        <div 
+        <div
           className="absolute inset-0 opacity-[0.08]"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20h30l10 10h40M0 60h50l10-10h20M20 0v30M60 50v30' stroke='%23ffffff' stroke-width='1' fill='none'/%3E%3Ccircle cx='30' cy='20' r='2' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='60' r='2' fill='%23ffffff'/%3E%3C/svg%3E")`,
@@ -267,7 +269,7 @@ export const Contact = () => {
           }}
         />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[450px] rounded-full"
-          style={{ background:'radial-gradient(ellipse,rgba(139,92,246,0.14) 0%,rgba(59,130,246,0.08) 50%,transparent 70%)', filter:'blur(80px)' }} />
+          style={{ background: 'radial-gradient(ellipse,rgba(139,92,246,0.14) 0%,rgba(59,130,246,0.08) 50%,transparent 70%)', filter: 'blur(80px)' }} />
       </div>
 
       <div className="container mx-auto max-w-5xl relative z-10">
@@ -289,22 +291,20 @@ export const Contact = () => {
           <div className="inline-flex p-1 bg-white/[0.05] border border-white/10 rounded-full backdrop-blur-md">
             <button
               onClick={() => setViewMode('form')}
-              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all duration-300 ${
-                viewMode === 'form'
+              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all duration-300 ${viewMode === 'form'
                   ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-lg shadow-violet-500/25'
                   : 'text-slate-400 hover:text-white'
-              }`}
+                }`}
             >
               <MessageSquare size={14} />
               Quick Contact Form
             </button>
             <button
               onClick={() => setViewMode('terminal')}
-              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all duration-300 ${
-                viewMode === 'terminal'
+              className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold transition-all duration-300 ${viewMode === 'terminal'
                   ? 'bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-lg shadow-cyan-500/25'
                   : 'text-slate-400 hover:text-white'
-              }`}
+                }`}
             >
               <Terminal size={14} />
               Interactive CLI Terminal
@@ -315,12 +315,12 @@ export const Contact = () => {
         {/* ── MODE 1: Quick Contact Form (Recruiter-friendly GUI) ── */}
         {viewMode === 'form' && (
           <div ref={formWrapRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             {/* Left Contact Card */}
             <div className="lg:col-span-5 space-y-4">
               <div className="p-6 md:p-8 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl relative overflow-hidden group">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all duration-500" />
-                
+
                 <h3 className="text-xl font-bold text-white mb-2">Direct Contact</h3>
                 <p className="text-xs text-slate-400 mb-6">Reach out directly via email, phone, or LinkedIn.</p>
 
@@ -363,8 +363,6 @@ export const Contact = () => {
                     <p className="text-sm font-medium text-white">Pune, Maharashtra, India</p>
                     <p className="text-[11px] text-slate-400 mt-0.5">Open to Remote & Hybrid Roles</p>
                   </div>
-
-
                 </div>
 
                 {/* Social pill links */}
@@ -399,7 +397,7 @@ export const Contact = () => {
 
             {/* Right Form Card */}
             <div className="lg:col-span-7">
-              <form 
+              <form
                 onSubmit={handleFormSubmit}
                 className="p-6 md:p-8 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl relative overflow-hidden"
               >
@@ -467,12 +465,12 @@ export const Contact = () => {
         {/* ── MODE 2: Interactive Terminal ── */}
         {viewMode === 'terminal' && (
           <div ref={termRef} className="rounded-2xl overflow-hidden border border-white/10 max-w-4xl mx-auto"
-            style={{ boxShadow:'0 0 60px rgba(139,92,246,0.1), 0 0 120px rgba(59,130,246,0.05)' }}
+            style={{ boxShadow: '0 0 60px rgba(139,92,246,0.1), 0 0 120px rgba(59,130,246,0.05)' }}
             onClick={() => inputRef.current?.focus()}>
 
             {/* Title bar */}
             <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5"
-              style={{ background:'linear-gradient(90deg,#0d0d1f,#0a0a18)' }}>
+              style={{ background: 'linear-gradient(90deg,#0d0d1f,#0a0a18)' }}>
               <div className="flex gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-400 transition-colors cursor-pointer" onClick={() => setHistory([])} title="Clear terminal" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
@@ -487,7 +485,7 @@ export const Contact = () => {
             {/* Output area */}
             <div ref={outputRef}
               className="font-mono p-5 space-y-3 overflow-y-auto overscroll-contain"
-              style={{ background:'#080814', minHeight:340, maxHeight:400 }}
+              style={{ background: '#080814', minHeight: 340, maxHeight: 400 }}
               data-lenis-prevent
               onWheel={(e) => e.stopPropagation()}
               onTouchMove={(e) => e.stopPropagation()}>
@@ -520,7 +518,7 @@ export const Contact = () => {
 
             {/* Suggestion chips */}
             <div className="px-5 py-3 border-t border-white/5 flex flex-wrap gap-2"
-              style={{ background:'#080814' }}>
+              style={{ background: '#080814' }}>
               <span className="text-xs text-slate-600 font-mono mr-1 self-center">quick:</span>
               {SUGGESTIONS.map(s => (
                 <button key={s}
