@@ -186,7 +186,7 @@ export const About = () => {
 
                 <h3 className="text-3xl font-bold text-white mb-2">Ritesh Solke</h3>
                 <div className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-mono text-sm mb-6">
-                  Full-Stack Web Developer
+                  Software Developer
                 </div>
 
                 <div className="w-full space-y-3 mb-8">
