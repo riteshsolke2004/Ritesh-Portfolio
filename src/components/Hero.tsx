@@ -9,10 +9,10 @@ import { gsap } from 'gsap';
 export const Hero = () => {
   const [codeText, setCodeText] = useState('');
   const [showCursor, setShowCursor] = useState(true);
-  
+
   const fullCode = `const developer = {
   name: "Ritesh Solke",
-  roles: ["Full Stack", "DevOps Engineer"],
+  roles: ["Software Developer", "DevOps Engineer"],
   location: "Pune, India",
   skills: ["React", "Node.js", "AWS", "Docker"],
   passion: "Building digital experiences",
@@ -78,16 +78,16 @@ developer.sayHi();`;
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black pt-32 pb-16 lg:pt-20 lg:pb-0">
-      
+
       {/* ── Background & Unique Precision Crosshair Coordinate Grid ── */}
       <div className="absolute inset-0 bg-black z-[1]" />
-      
+
       {/* Ambient Glow Orbs */}
       <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-blue-600/15 rounded-full blur-[130px] z-[2] pointer-events-none" />
       <div className="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] bg-purple-600/15 rounded-full blur-[130px] z-[2] pointer-events-none" />
 
       {/* Unique Crosshair Coordinate Grid Pattern */}
-      <div 
+      <div
         className="absolute inset-0 opacity-[0.09] z-[3] pointer-events-none"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40h80M40 0v80' stroke='%23ffffff' stroke-width='0.5' fill='none'/%3E%3Cpath d='M35 40h10M40 35v10' stroke='%23ffffff' stroke-width='1.5' fill='none'/%3E%3C/svg%3E")`,
@@ -103,7 +103,7 @@ developer.sayHi();`;
 
           {/* ── Left Side: Profile & Actions ── */}
           <div className="flex flex-col items-center lg:items-start">
-            
+
             {/* Profile Image with Glow */}
             <div className="relative group mb-10 mt-8 lg:mt-0">
               <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
@@ -157,8 +157,8 @@ developer.sayHi();`;
           {/* ── Right Side: Live Code Editor (Idea 2) ── */}
           <div className="w-full max-w-full perspective-1000 min-w-0 mt-8 lg:mt-0">
             <div className="relative rounded-2xl overflow-hidden border border-slate-700/50 bg-[#1e1e2e] shadow-2xl transform transition-transform duration-500 hover:rotate-y-2 hover:rotate-x-2"
-                 style={{ boxShadow: '0 25px 50px -12px rgba(139, 92, 246, 0.25)' }}>
-              
+              style={{ boxShadow: '0 25px 50px -12px rgba(139, 92, 246, 0.25)' }}>
+
               {/* VS Code Mac Title Bar */}
               <div className="flex items-center justify-between px-4 py-3 bg-[#181825] border-b border-slate-700/50">
                 <div className="flex gap-2">
@@ -188,9 +188,9 @@ developer.sayHi();`;
                 <div className="p-4 w-full overflow-x-auto min-w-0">
                   <pre className="text-xs md:text-sm font-mono leading-[1.6] md:leading-relaxed text-slate-300 whitespace-pre">
                     <code dangerouslySetInnerHTML={highlightCode(codeText)} />
-                    <span 
+                    <span
                       className="inline-block w-2 h-4 ml-1 bg-blue-400 align-middle"
-                      style={{ opacity: showCursor ? 1 : 0 }} 
+                      style={{ opacity: showCursor ? 1 : 0 }}
                     />
                   </pre>
                 </div>

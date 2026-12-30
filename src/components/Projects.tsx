@@ -14,6 +14,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects: Project[] = [
   {
+    title: 'Sweety – Blood Glucose Tracker',
+    description: 'A full-stack blood glucose tracking platform with meal-slot logging, interactive trend reports, a read-only doctor portal, and a Groq-powered AI health assistant.',
+    longDescription: 'Sweety is a full-stack blood glucose tracking platform connecting daily health records, analytics, AI-powered education, and doctor collaboration. Patients log up to four meal-slot readings per day with three-layer validation (frontend, Zod, and PostgreSQL CHECK/unique constraints), explore daily, month-to-date, and previous-month reports with Recharts trend lines, and chat with a Groq-powered educational assistant using opt-in anonymous 7-day numeric context. Includes HTTP-only cookie JWT auth with revocation, Redis read-through caching, BullMQ scheduled daily reminders, a role-based read-only Doctor Portal, Docker Compose setup, and 56 Jest + Supertest integration tests.',
+    image: '/project-sweety-glucose-tracker.webp',
+    tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Groq AI', 'TailwindCSS', 'Docker'],
+    category: 'Full Stack & AI',
+    featured: true, year: '2026', status: 'Live',
+    liveUrl: 'https://sweety-glucose-tracker-two.vercel.app',
+    githubUrl: 'https://github.com/riteshsolke2004/Sweety-Glucose-Tracker',
+    highlights: [
+      'Three-layer validated meal-slot CRUD & paginated logbook (PostgreSQL + Zod)',
+      'Daily, MTD & monthly reports with Recharts trends & Redis caching',
+      'Role-based read-only Doctor Portal & BullMQ daily reminders',
+      'Groq-powered educational AI assistant with opt-in 7-day context',
+    ],
+  },
+  {
     title: 'WebIntentOS',
     description: 'An AI browser automation OS that turns natural-language goals into previewed, verified workflows with live CDP/noVNC browser control.',
     longDescription: 'WebIntentOS is a full-stack AI browser automation operating system built on a customized Skyvern engine (AGPL-3.0). Users describe web goals in plain natural language, review pre-execution Intent Previews with risk flags for sensitive actions, watch and manually guide live Chromium sessions over CDP/noVNC WebSockets, author reusable multi-step pipelines in Workflow Studio with the Ember AI agent, and verify results backed by screenshots, MP4 recordings, HAR traces, and extracted JSON.',
