@@ -9,7 +9,7 @@ This portfolio highlights my journey as a developer, featuring my work, technolo
 - Home & About sections  
 - Skills showcase  
 - Projects gallery   
-- Contact section  
+- Contact section    
 - Live portfolio link  
 
 ## 🔗 Live Demo
