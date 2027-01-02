@@ -19,7 +19,7 @@ This portfolio highlights my journey as a developer, featuring my work, technolo
 - **LinkedIn:** https://www.linkedin.com/in/riteshsolke  
 - **GitHub:** https://github.com/riteshsolke2004
 - **Email:** riteshsolke12@gmail.com  
-
+  
 ## 📌 Purpose
 This portfolio serves as a digital resume and a central hub to present my work, skills, and development journey.
 
